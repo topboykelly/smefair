@@ -316,3 +316,322 @@ body::before {
   opacity: 0.4; /* adjust how dark/light it looks */
   z-index: -1; /* keeps image behind all content */
 }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  background: #f8f8fb;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #000;
+  padding-top: 100px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.hero button {
+  padding: 12px 25px;
+  margin: 5px;
+  border: none;
+  border-radius: 25px;
+  background: #f4c20d;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.hero button:hover {
+  background: #e0a800;
+  transform: scale(1.05);
+}
+
+/* Sections */
+section {
+  padding: 20px 20px;
+  max-width: 1100px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+  color: #222;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #f4c20d;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Exhibitors Section */
+.exhibitors {
+  text-align: center;
+  padding: 40px 20px;
+  background: transparent;
+}
+
+.exhibitors h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.exhibitors p {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.exhibitor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.exhibitor {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.exhibitor:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.exhibitor img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+.exhibitor h3 {
+  margin: 15px 0 5px;
+  color: #111;
+}
+
+.exhibitor p {
+  margin-bottom: 20px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+  background: #a6e0ebed;
+  color: #000000;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+footer a {
+  color: #71407a;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+/* Hero flex */
+.hero-flex {
+  flex-direction: row;
+  gap: 20px;
+}
+
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-img {
+  max-width: 300px;
+  border-radius: 10px;
+}
+
+/* Partners */
+.partners {
+  padding: 40px 20px;
+  text-align: center;
+  background: transparent; /* slightly transparent */
+}
+
+.partners h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.sponsor-logos img {
+  max-height: 80px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.sponsor-logos img:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Theme Toggle Button */
+.theme-btn {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  background: #f4c20d;
+  color: #111;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s, transform 0.3s;
+  z-index: 2000;
+}
+
+.theme-btn:hover {
+  background: #e0a800;
+  transform: scale(1.05);
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+  background: #32508c;
+  color: #eee;
+}
+
+/* Make all section text readable */
+body.dark-mode section {
+  background: transparent;
+  color: #eee;
+}
+
+/* Headings pop in dark mode */
+body.dark-mode section h2 {
+  color: #f4c20d;
+}
+
+/* Partners section */
+body.dark-mode .partners {
+  background: transparent;
+  color: #eee;
+}
+
+/* Footer */
+body.dark-mode footer {
+  background: #031230;
+  color: #ccc;
+}
+
+body.dark-mode footer a {
+  color: #f4c20d;
+}
+
+body.dark-mode footer a:hover {
+  color: #fff;
+}
+
+/* Hero section */
+body.dark-mode .hero {
+  color: #fff;
+}
+
+/* Hero buttons stay bright */
+body.dark-mode .hero button {
+  background: #263b66;
+  color: #ffffff;
+}
+
+body.dark-mode .hero button:hover {
+  background: #3c5689;
+}
+
+/* Theme toggle button */
+body.dark-mode .theme-btn {
+  background: #263b66;
+  color: #ffffff;
+}
+
+/* Sponsor logos visible */
+body.dark-mode .exhibitor {
+  background: #13264c;
+}
+
+body.dark-mode .exhibitor img {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid #1a2e55;
+}
+
+body.dark-mode .exhibitor h3 {
+  color: white;
+}
+
+body.dark-mode .exhibitors p {
+  color: white;
+}
+
+/* ===== GLOBAL BACKGROUND IMAGE ===== */
+body {
+  position: relative;
+  z-index: 0;
+  background-color: #7acbd5; /* fallback color if image fails to load */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("images/background.jpg") no-repeat center center / cover;
+  opacity: 0.4; /* adjust how dark/light it looks */
+  z-index: -1; /* keeps image behind all content */
+}
